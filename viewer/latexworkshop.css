@@ -233,3 +233,179 @@ html[dir='rtl'] .findbar {
     opacity: 0;
     transition: opacity 0.2s ease-in-out;
 }
+
+.destination-preview {
+    position: fixed;
+    z-index: 100001;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    overflow: hidden;
+    min-width: 280px;
+    min-height: 180px;
+    color: var(--main-color);
+    background: var(--body-bg-color);
+    border: 1px solid var(--doorhanger-border-color, rgba(128, 128, 128, 0.8));
+    border-radius: 6px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+.destination-preview:focus {
+    outline: 2px solid var(--button-hover-color, Highlight);
+    outline-offset: -2px;
+}
+
+.destination-preview-header {
+    flex: 0 0 32px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding-inline-start: 10px;
+    border-bottom: 1px solid var(--doorhanger-separator-color, rgba(128, 128, 128, 0.45));
+    background: var(--toolbar-bg-color);
+    font: menu;
+    cursor: move;
+    user-select: none;
+    touch-action: none;
+}
+
+.destination-preview-title {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.destination-preview-controls {
+    display: flex;
+    align-items: center;
+    height: 31px;
+    cursor: default;
+}
+
+.destination-preview-zoom {
+    min-width: 42px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.destination-preview-button {
+    width: 28px;
+    height: 31px;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: transparent;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.destination-preview-close {
+    width: 32px;
+    font-size: 22px;
+}
+
+.destination-preview-button:hover,
+.destination-preview-button:focus-visible {
+    background: var(--button-hover-color);
+}
+
+.destination-preview-status {
+    position: absolute;
+    z-index: 3;
+    inset: 32px 0 0;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    text-align: center;
+    background: var(--body-bg-color);
+}
+
+.destination-preview-viewport {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    background: var(--page-bg-color, white);
+}
+
+.destination-preview-viewport:focus-visible {
+    outline: 2px solid var(--button-hover-color, Highlight);
+    outline-offset: -2px;
+}
+
+.destination-preview-page {
+    position: relative;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 8px;
+    background: var(--page-bg-color, white);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.destination-preview-page canvas {
+    position: absolute;
+    inset: 0;
+    max-width: none;
+    max-height: none;
+}
+
+.destination-preview-link {
+    position: absolute;
+    z-index: 1;
+    box-sizing: border-box;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.destination-preview-link:hover,
+.destination-preview-link:focus-visible {
+    outline: 1px solid var(--button-hover-color, Highlight);
+    background: color-mix(in srgb, var(--button-hover-color, Highlight) 20%, transparent);
+}
+
+.destination-preview-resize-border {
+    position: absolute;
+    z-index: 2;
+    touch-action: none;
+}
+
+.destination-preview-resize-n,
+.destination-preview-resize-s {
+    right: 8px;
+    left: 8px;
+    height: 8px;
+    cursor: ns-resize;
+}
+
+.destination-preview-resize-e,
+.destination-preview-resize-w {
+    top: 8px;
+    bottom: 8px;
+    width: 8px;
+    cursor: ew-resize;
+}
+
+.destination-preview-resize-n { top: -4px; }
+.destination-preview-resize-e { right: -4px; }
+.destination-preview-resize-s { bottom: -4px; }
+.destination-preview-resize-w { left: -4px; }
+
+.destination-preview-resize-ne,
+.destination-preview-resize-nw,
+.destination-preview-resize-se,
+.destination-preview-resize-sw {
+    width: 12px;
+    height: 12px;
+}
+
+.destination-preview-resize-ne { top: -4px; right: -4px; cursor: nesw-resize; }
+.destination-preview-resize-nw { top: -4px; left: -4px; cursor: nwse-resize; }
+.destination-preview-resize-se { right: -4px; bottom: -4px; cursor: nwse-resize; }
+.destination-preview-resize-sw { bottom: -4px; left: -4px; cursor: nesw-resize; }
+
+.destination-preview:hover {
+    border-color: var(--button-hover-color, Highlight);
+}

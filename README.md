@@ -1,5 +1,10 @@
 # Visual Studio Code LaTeX Workshop Extension
 
+> **AI-assisted implementation notice:** The PDF destination-preview feature on
+> branch `feature/pdf-destination-preview` was vibe coded with substantial
+> generative-AI assistance. It remains subject to the same human review
+> standards as any other contribution.
+
 <!-- [![version](https://img.shields.io/visual-studio-marketplace/v/James-Yu.latex-workshop)](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop)
 [![updated](https://img.shields.io/visual-studio-marketplace/last-updated/James-Yu.latex-workshop)](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop)
 [![release](https://img.shields.io/visual-studio-marketplace/release-date/James-Yu.latex-workshop)](https://vsmarketplacebadge.apphb.com/downloads-short/James-Yu.latex-workshop.svg)

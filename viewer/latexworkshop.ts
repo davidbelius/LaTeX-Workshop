@@ -6,6 +6,7 @@ import { doneRefresh, restoreState } from './components/refresh.js'
 import { initUploadState, setParams, uploadState } from './components/state.js'
 import { initConnect, send } from './components/connection.js'
 import { registerSyncTeX } from './components/synctex.js'
+import { registerDestinationPreview, resetDestinationPreview } from './components/destination-preview.js'
 
 declare const PDFViewerApplication: PDFViewerApplicationType
 declare const PDFViewerApplicationOptions: PDFViewerApplicationOptionsType
@@ -81,6 +82,7 @@ onPDFViewerEvent('documentloaded', () => {
     })
 }, { once: true })
 onPDFViewerEvent('pagesinit', () => {
+    resetDestinationPreview()
     void restoreState()
     registerSyncTeX()
     registerPersistentState()
@@ -95,3 +97,4 @@ onPDFViewerEvent('pagesloaded', () => {
 
 // @ts-expect-error Must import viewer.mjs here, otherwise some config won't work. #4096
 await import('../../viewer/viewer.mjs')
+registerDestinationPreview(PDFViewerApplication)
