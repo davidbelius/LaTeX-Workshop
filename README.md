@@ -1,9 +1,10 @@
-# Visual Studio Code LaTeX Workshop Extension
+# This fork
 
-> **AI-assisted implementation notice:** The PDF destination-preview feature on
-> branch `feature/pdf-destination-preview` was vibe coded with substantial
-> generative-AI assistance. It remains subject to the same human review
-> standards as any other contribution.
+This repo contains a vibe coded implementation of okular/sioyek style preview of PDF hyperlinks in the PDF viewer of the LaTeX Workshop vscode extension. 100% AI implementation, code has not been reviewed.
+
+# Original readme 
+
+# Visual Studio Code LaTeX Workshop Extension
 
 <!-- [![version](https://img.shields.io/visual-studio-marketplace/v/James-Yu.latex-workshop)](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop)
 [![updated](https://img.shields.io/visual-studio-marketplace/last-updated/James-Yu.latex-workshop)](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop)
