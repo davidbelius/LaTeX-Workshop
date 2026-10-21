@@ -8,17 +8,24 @@ type ResolvedLabel = LabelDestination & { pageNumber: number, destinationValue: 
 let application: PDFViewerApplicationType
 let labels: LabelDestination[] = []
 let generation = 0
+let rebuildTimer: number | undefined
 
 export function registerLabelCopy(pdfApplication: PDFViewerApplicationType): void {
     application = pdfApplication
-    application.eventBus.on('pagesloaded', rebuild)
-    application.eventBus.on('scalechanged', rebuild)
-    void rebuild()
+    application.eventBus.on('pagesloaded', scheduleRebuild)
+    application.eventBus.on('scalechanged', scheduleRebuild)
+    application.eventBus.on('pagerendered', scheduleRebuild)
+    scheduleRebuild()
 }
 
-export async function setLabelDestinations(value: LabelDestination[]): Promise<void> {
+export function setLabelDestinations(value: LabelDestination[]): void {
     labels = value
-    await rebuild()
+    scheduleRebuild()
+}
+
+function scheduleRebuild(): void {
+    window.clearTimeout(rebuildTimer)
+    rebuildTimer = window.setTimeout(() => void rebuild().catch(() => scheduleRebuild()), 100)
 }
 
 async function rebuild(): Promise<void> {
@@ -33,11 +40,12 @@ async function rebuild(): Promise<void> {
         return
     }
     for (const page of document.querySelectorAll('.page')) {
-        page.querySelectorAll('.label-copy-target').forEach(target => target.remove())
         const pageNumber = Number((page as HTMLElement).dataset.pageNumber)
         const pageLabels = resolved.filter(label => label.pageNumber === pageNumber)
         if (pageLabels.length > 0) {
             await addPageTargets(page as HTMLElement, pageNumber, pageLabels, currentGeneration)
+        } else {
+            page.querySelectorAll('.label-copy-target').forEach(target => target.remove())
         }
     }
 }
@@ -59,6 +67,8 @@ async function addPageTargets(pageElement: HTMLElement, pageNumber: number, labe
     }
     const viewport = page.getViewport({ scale: pageView.viewport.scale, rotation: page.rotate })
     const textItems = (await page.getTextContent()).items
+    const oldTargets = [...pageElement.querySelectorAll('.label-copy-target')]
+    const newTargets: HTMLButtonElement[] = []
     for (const label of labelsOnPage) {
         const item = findLabelText(textItems, viewport, label)
         const region = item && textRegion(item, viewport)
@@ -80,7 +90,13 @@ async function addPageTargets(pageElement: HTMLElement, pageNumber: number, labe
             void send({ type: 'copy_label', label: label.label })
         })
         pageElement.append(target)
+        newTargets.push(target)
     }
+    if (currentGeneration !== generation) {
+        newTargets.forEach(target => target.remove())
+        return
+    }
+    oldTargets.forEach(target => target.remove())
 }
 
 function findLabelText(items: PDFTextItem[], viewport: PDFViewport, label: ResolvedLabel): PDFTextItem | undefined {
