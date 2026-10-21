@@ -316,8 +316,7 @@ function handler(websocket: ws, msg: string): void {
             break
         }
         case 'copy_label': {
-            void vscode.env.clipboard.writeText(data.label)
-            void vscode.window.setStatusBarMessage(`Copied LaTeX label: ${data.label}`, 2500)
+            void copyLabel(data.label, data.append)
             break
         }
         default: {
@@ -328,6 +327,13 @@ function handler(websocket: ws, msg: string): void {
             break
         }
     }
+}
+
+async function copyLabel(label: string, append: boolean): Promise<void> {
+    const current = append ? await vscode.env.clipboard.readText() : ''
+    const content = current.trim() ? `${current}, ${label}` : label
+    await vscode.env.clipboard.writeText(content)
+    void vscode.window.setStatusBarMessage(`${append ? 'Appended' : 'Copied'} LaTeX label: ${label}`, 2500)
 }
 
 function getLabelDestinations(pdfUri: vscode.Uri) {

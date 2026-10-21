@@ -101,7 +101,8 @@ export type ClientRequest = {
     message: string
 } | {
     type: 'copy_label',
-    label: string
+    label: string,
+    append: boolean
 } | {
     type: 'copy',
     content: string,

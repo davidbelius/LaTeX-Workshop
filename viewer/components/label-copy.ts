@@ -87,7 +87,7 @@ async function addPageTargets(pageElement: HTMLElement, pageNumber: number, labe
         target.addEventListener('click', event => {
             event.preventDefault()
             event.stopPropagation()
-            void send({ type: 'copy_label', label: label.label })
+            void send({ type: 'copy_label', label: label.label, append: event.shiftKey })
         })
         pageElement.append(target)
         newTargets.push(target)
