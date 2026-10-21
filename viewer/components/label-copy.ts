@@ -68,8 +68,8 @@ async function addPageTargets(pageElement: HTMLElement, pageNumber: number, labe
         const target = document.createElement('button')
         target.className = 'label-copy-target'
         target.type = 'button'
-        target.title = `Copy LaTeX label: ${label.label}`
-        target.setAttribute('aria-label', target.title)
+        target.dataset.label = label.label
+        target.setAttribute('aria-label', `Copy LaTeX label: ${label.label}`)
         Object.assign(target.style, {
             left: `${region.left - 3}px`, top: `${region.top - 3}px`,
             width: `${region.right - region.left + 6}px`, height: `${region.bottom - region.top + 6}px`
@@ -92,7 +92,7 @@ function findLabelText(items: PDFTextItem[], viewport: PDFViewport, label: Resol
     const kind = getPreviewTargetKind(label.destination)
     const pattern = kind === 'equation' ? new RegExp(`^\\(?${escaped}\\)?$`) :
         kind === 'figure' ? new RegExp(`^(?:fig(?:ure)?\\.?\\s*)?${escaped}(?:[.:\\s]|$)`, 'i') :
-            new RegExp(`^${escaped}(?:[.:\\s]|$)`)
+            new RegExp(`^(?:(?:[^\\s\\d]+)\\s+){0,3}${escaped}(?:[.:\\s]|$)`, 'i')
     const point = getDestinationPoint(label.destinationValue, viewport)
     return items.filter(item => item.str && item.transform && pattern.test(item.str.trim()))
         .sort((left, right) => matchPenalty(left, kind, number) - matchPenalty(right, kind, number) ||
@@ -100,7 +100,11 @@ function findLabelText(items: PDFTextItem[], viewport: PDFViewport, label: Resol
 }
 
 function matchPenalty(item: PDFTextItem, kind: string, number: string): number {
-    return kind === 'equation' && item.str?.trim() !== `(${number})` ? 1 : 0
+    const text = item.str?.trim()
+    if (kind === 'equation') {
+        return text === `(${number})` ? 0 : 1
+    }
+    return text === number || text?.startsWith(`${number} `) ? 0 : 1
 }
 
 function distance(item: PDFTextItem, viewport: PDFViewport, y: number): number {

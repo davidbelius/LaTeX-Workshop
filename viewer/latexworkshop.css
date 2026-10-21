@@ -409,12 +409,39 @@ html[dir='rtl'] .findbar {
     border: 0;
     background: transparent;
     cursor: copy;
+    overflow: visible;
 }
 
 .label-copy-target:hover,
 .label-copy-target:focus-visible {
     outline: 2px solid color-mix(in srgb, var(--highlight-bg-color) 75%, transparent);
     background: color-mix(in srgb, var(--highlight-bg-color) 18%, transparent);
+}
+
+.label-copy-target::after {
+    content: attr(data-label);
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 6px);
+    z-index: 1;
+    padding: 3px 7px;
+    border: 1px solid var(--doorhanger-border-color, rgb(128 128 128 / 45%));
+    border-radius: 4px;
+    background: var(--doorhanger-bg-color, #fff);
+    color: var(--doorhanger-color, #111);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 22%);
+    font: 12px/1.35 sans-serif;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, 2px);
+    transition: opacity 80ms ease-out, transform 80ms ease-out;
+}
+
+.label-copy-target:hover::after,
+.label-copy-target:focus-visible::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
 }
 
 .destination-preview-resize-ne { top: -4px; right: -4px; cursor: nesw-resize; }
