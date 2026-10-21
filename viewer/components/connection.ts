@@ -1,6 +1,7 @@
 import type { ClientRequest, PanelRequest, ServerResponse } from '../../types/latex-workshop-protocol-types/index'
 import { refresh } from './refresh.js'
 import { forwardSynctex } from './synctex.js'
+import { setLabelDestinations } from './label-copy.js'
 import * as utils from './utils.js'
 
 let server: string
@@ -63,6 +64,10 @@ function handler(event: MessageEvent<string>) {
         }
         case 'refresh': {
             void refresh()
+            break
+        }
+        case 'label_destinations': {
+            void setLabelDestinations(data.labels)
             break
         }
         case 'reload': {

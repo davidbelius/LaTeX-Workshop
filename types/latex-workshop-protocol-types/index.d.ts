@@ -31,6 +31,9 @@ export type ServerResponse = {
     textBeforeSelection: string,
     textAfterSelection: string
 } | {
+    type: 'label_destinations',
+    labels: Array<{ label: string, destination: string, number: string }>
+} | {
     type: 'reload'
 }
 
@@ -96,6 +99,9 @@ export type ClientRequest = {
 } | {
     type: 'add_log',
     message: string
+} | {
+    type: 'copy_label',
+    label: string
 } | {
     type: 'copy',
     content: string,

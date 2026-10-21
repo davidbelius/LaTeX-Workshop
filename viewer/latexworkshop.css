@@ -401,6 +401,22 @@ html[dir='rtl'] .findbar {
     height: 12px;
 }
 
+.label-copy-target {
+    position: absolute;
+    z-index: 25;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: copy;
+}
+
+.label-copy-target:hover,
+.label-copy-target:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--highlight-bg-color) 75%, transparent);
+    background: color-mix(in srgb, var(--highlight-bg-color) 18%, transparent);
+}
+
 .destination-preview-resize-ne { top: -4px; right: -4px; cursor: nesw-resize; }
 .destination-preview-resize-nw { top: -4px; left: -4px; cursor: nwse-resize; }
 .destination-preview-resize-se { right: -4px; bottom: -4px; cursor: nwse-resize; }

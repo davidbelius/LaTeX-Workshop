@@ -2,6 +2,7 @@ import * as vscode from 'vscode'
 import ws from 'ws'
 import * as path from 'path'
 import * as os from 'os'
+import * as fs from 'fs'
 import * as cs from 'cross-spawn'
 import { lw } from '../lw'
 import type { SyncTeXRecordToPDF, SyncTeXRecordToPDFAll, ViewerMode } from '../types'
@@ -10,6 +11,7 @@ import { populate } from './viewer/pdfviewerpanel'
 
 import type { ClientRequest, PdfViewerParams, PdfViewerState } from '../../types/latex-workshop-protocol-types/index'
 import { Client } from './viewer/client'
+import { readLabelDestinations } from './viewer/label-destinations'
 
 import { moveActiveEditor } from '../utils/webview'
 
@@ -258,6 +260,7 @@ function handler(websocket: ws, msg: string): void {
             const client = new Client(websocket, pdfUri.toString(true))
             lw.extra.liveshare.register(client)
             clientSet.add(client)
+            client.send({ type: 'label_destinations', labels: getLabelDestinations(pdfUri) })
             client.onDidDispose(() => {
                 clientSet.delete(client)
             })
@@ -312,6 +315,11 @@ function handler(websocket: ws, msg: string): void {
             }
             break
         }
+        case 'copy_label': {
+            void vscode.env.clipboard.writeText(data.label)
+            void vscode.window.setStatusBarMessage(`Copied LaTeX label: ${data.label}`, 2500)
+            break
+        }
         default: {
             if (lw.extra.liveshare.handle.viewer.syncTeX(websocket, data)) {
                 break
@@ -320,6 +328,15 @@ function handler(websocket: ws, msg: string): void {
             break
         }
     }
+}
+
+function getLabelDestinations(pdfUri: vscode.Uri) {
+    const rootFile = lw.root.file.path
+    let auxFile = path.join(path.dirname(pdfUri.fsPath), `${path.parse(pdfUri.fsPath).name}.aux`)
+    if (rootFile && path.normalize(lw.file.getPdfPath(rootFile)) === path.normalize(pdfUri.fsPath)) {
+        auxFile = path.resolve(path.dirname(rootFile), lw.file.getAuxDir(rootFile), `${lw.file.getJobname(rootFile)}.aux`)
+    }
+    return fs.existsSync(auxFile) ? readLabelDestinations(auxFile) : []
 }
 
 function getParams(): PdfViewerParams {

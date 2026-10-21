@@ -47,6 +47,8 @@ export type PDFDocumentProxy = {
     getPageIndex(reference: unknown): Promise<number>
 }
 
+export type PDFTextItem = { str?: string, transform?: number[], width?: number, height?: number }
+
 type PDFViewerPage = {
     viewport: {
         width: number,
