@@ -408,7 +408,6 @@ html[dir='rtl'] .findbar {
     padding: 0;
     border: 0;
     background: transparent;
-    cursor: copy;
     overflow: visible;
 }
 

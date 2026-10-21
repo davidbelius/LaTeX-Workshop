@@ -79,12 +79,12 @@ async function addPageTargets(pageElement: HTMLElement, pageNumber: number, labe
         target.className = 'label-copy-target'
         target.type = 'button'
         target.dataset.label = label.label
-        target.setAttribute('aria-label', `Copy LaTeX label: ${label.label}`)
+        target.setAttribute('aria-label', `Right-click to copy LaTeX label: ${label.label}`)
         Object.assign(target.style, {
             left: `${region.left - 3}px`, top: `${region.top - 3}px`,
             width: `${region.right - region.left + 6}px`, height: `${region.bottom - region.top + 6}px`
         })
-        target.addEventListener('click', event => {
+        target.addEventListener('contextmenu', event => {
             event.preventDefault()
             event.stopPropagation()
             void send({ type: 'copy_label', label: label.label, append: event.shiftKey })
